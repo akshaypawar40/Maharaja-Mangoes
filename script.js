@@ -22,7 +22,7 @@ handleScroll(); // Run on load
 
 /* ---- Mobile Hamburger ---- */
 const hamburger = document.getElementById('hamburger');
-const navLinks  = document.getElementById('navLinks');
+const navLinks = document.getElementById('navLinks');
 
 hamburger.addEventListener('click', () => {
   hamburger.classList.toggle('active');
@@ -63,7 +63,7 @@ const observer = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) {
       // Stagger animations inside same parent
       const siblings = Array.from(entry.target.parentElement.querySelectorAll('[data-animate]'));
-      const delay    = siblings.indexOf(entry.target) * 100;
+      const delay = siblings.indexOf(entry.target) * 100;
       setTimeout(() => {
         entry.target.classList.add('animated');
       }, delay);
@@ -83,8 +83,8 @@ const inquiryForm = document.getElementById('inquiryForm');
 inquiryForm.addEventListener('submit', function (e) {
   e.preventDefault();
 
-  const name    = document.getElementById('name').value.trim();
-  const phone   = document.getElementById('phone').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
   const address = document.getElementById('address').value.trim();
   const product = document.getElementById('product').value;
   const message = document.getElementById('message').value.trim();
@@ -95,7 +95,7 @@ inquiryForm.addEventListener('submit', function (e) {
   }
 
   // Build WhatsApp message
-  let waText = `Hello Akshay! 👋\n\n`;
+  let waText = `Hello Konkan Store! 👋\n\n`;
   waText += `*Name:* ${name}\n`;
   waText += `*Phone:* ${phone}\n`;
   waText += `*Delivery Address:* ${address}\n`;
@@ -103,7 +103,7 @@ inquiryForm.addEventListener('submit', function (e) {
   waText += `\n*Message:*\n${message}`;
 
   const encoded = encodeURIComponent(waText);
-  const waUrl   = `https://wa.me/919768146931?text=${encoded}`;
+  const waUrl = `https://wa.me/919768146931?text=${encoded}`;
 
   // Open WhatsApp
   window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -122,36 +122,36 @@ function showToast(msg, type = 'success') {
   toast.textContent = msg;
 
   Object.assign(toast.style, {
-    position:       'fixed',
-    bottom:         '5rem',
-    left:           '50%',
-    transform:      'translateX(-50%) translateY(20px)',
-    background:     type === 'success' ? '#25D366' : '#F5A623',
-    color:          '#fff',
-    padding:        '0.75rem 1.5rem',
-    borderRadius:   '50px',
-    fontFamily:     "'Outfit', sans-serif",
-    fontWeight:     '600',
-    fontSize:       '0.95rem',
-    zIndex:         '9999',
-    boxShadow:      '0 6px 24px rgba(0,0,0,0.2)',
-    opacity:        '0',
-    transition:     'opacity 0.3s ease, transform 0.3s ease',
-    pointerEvents:  'none',
-    whiteSpace:     'nowrap',
-    maxWidth:       '90vw',
-    textAlign:      'center',
+    position: 'fixed',
+    bottom: '5rem',
+    left: '50%',
+    transform: 'translateX(-50%) translateY(20px)',
+    background: type === 'success' ? '#25D366' : '#F5A623',
+    color: '#fff',
+    padding: '0.75rem 1.5rem',
+    borderRadius: '50px',
+    fontFamily: "'Outfit', sans-serif",
+    fontWeight: '600',
+    fontSize: '0.95rem',
+    zIndex: '9999',
+    boxShadow: '0 6px 24px rgba(0,0,0,0.2)',
+    opacity: '0',
+    transition: 'opacity 0.3s ease, transform 0.3s ease',
+    pointerEvents: 'none',
+    whiteSpace: 'nowrap',
+    maxWidth: '90vw',
+    textAlign: 'center',
   });
 
   document.body.appendChild(toast);
 
   requestAnimationFrame(() => {
-    toast.style.opacity  = '1';
+    toast.style.opacity = '1';
     toast.style.transform = 'translateX(-50%) translateY(0)';
   });
 
   setTimeout(() => {
-    toast.style.opacity   = '0';
+    toast.style.opacity = '0';
     toast.style.transform = 'translateX(-50%) translateY(20px)';
     setTimeout(() => toast.remove(), 400);
   }, 3500);
@@ -159,12 +159,12 @@ function showToast(msg, type = 'success') {
 
 /* ---- Floating WhatsApp button – hide when footer is visible ---- */
 const floatingWa = document.querySelector('.floating-wa');
-const footer     = document.querySelector('.footer');
+const footer = document.querySelector('.footer');
 
 if (floatingWa && footer) {
   const footerObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      floatingWa.style.opacity    = entry.isIntersecting ? '0' : '1';
+      floatingWa.style.opacity = entry.isIntersecting ? '0' : '1';
       floatingWa.style.pointerEvents = entry.isIntersecting ? 'none' : 'all';
     });
   }, { threshold: 0.1 });
@@ -182,4 +182,4 @@ document.querySelectorAll('.product-img-wrap img').forEach(img => {
   });
 });
 
-console.log('%c🥭 Maharaja Alphonso – Premium Alphonso Mangoes Website', 'color:#F5A623;font-size:14px;font-weight:bold;');
+console.log('%c🥭 Konkan Store – Premium Alphonso Mangoes Website', 'color:#F5A623;font-size:14px;font-weight:bold;');
